@@ -1,0 +1,9 @@
+-- Combined reference schema.
+-- Prefer running the numbered migrations in order:
+--   1. supabase/migrations/001_initial_schema.sql
+--   2. supabase/migrations/002_seed_initial_data.sql
+--
+-- Admin Role Assignment (run in Supabase SQL Editor after creating your user):
+--   UPDATE auth.users
+--   SET raw_app_meta_data = coalesce(raw_app_meta_data, '{}'::jsonb) || '{"role": "admin"}'::jsonb
+--   WHERE email = 'avanishydvv@gmail.com';

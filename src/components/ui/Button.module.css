@@ -1,0 +1,100 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-family: var(--font-sans);
+  font-weight: var(--weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-out-expo);
+  user-select: none;
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.button:disabled,
+.button[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Sizes */
+.sm {
+  height: 2.125rem;
+  padding-inline: var(--space-3);
+  font-size: var(--text-xs);
+  letter-spacing: 0.01em;
+}
+
+.md {
+  height: 2.625rem;
+  padding-inline: var(--space-5);
+  font-size: var(--text-sm);
+}
+
+.lg {
+  height: 3rem;
+  padding-inline: var(--space-6);
+  font-size: var(--text-base);
+}
+
+/* Variants */
+.primary {
+  background-color: var(--accent);
+  color: var(--accent-fg);
+  border-color: var(--accent-border);
+  font-weight: var(--weight-semibold);
+}
+
+.primary:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+  border-color: var(--border-strong);
+}
+
+.primary:active:not(:disabled) {
+  background-color: var(--accent-active);
+}
+
+.secondary {
+  background-color: var(--bg-surface-2);
+  color: var(--text-primary);
+  border-color: var(--border-default);
+}
+
+.secondary:hover:not(:disabled) {
+  background-color: var(--bg-surface-3);
+  border-color: var(--border-strong);
+}
+
+.outline {
+  background-color: transparent;
+  color: var(--text-primary);
+  border-color: var(--border-default);
+}
+
+.outline:hover:not(:disabled) {
+  background-color: var(--bg-surface-1);
+  border-color: var(--text-primary);
+}
+
+.text {
+  background-color: transparent;
+  color: var(--text-secondary);
+  border-color: transparent;
+  padding-inline: var(--space-2);
+}
+
+.text:hover:not(:disabled) {
+  color: var(--text-primary);
+  background-color: var(--bg-surface-2);
+}

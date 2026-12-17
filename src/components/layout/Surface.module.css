@@ -1,0 +1,47 @@
+.surface {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  transition:
+    border-color var(--duration-base) var(--ease-standard),
+    background-color var(--duration-base) var(--ease-standard),
+    transform var(--duration-base) var(--ease-out-expo);
+}
+
+.level1 {
+  background-color: var(--bg-surface-1);
+}
+
+.level2 {
+  background-color: var(--bg-surface-2);
+}
+
+.interactive:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.paddingNone {
+  padding: 0;
+}
+
+.paddingSm {
+  padding: var(--space-4);
+}
+
+.paddingMd {
+  padding: var(--space-6);
+}
+
+.paddingLg {
+  padding: var(--space-8);
+}
+
+@media (max-width: 639px) {
+  .paddingMd {
+    padding: var(--space-5);
+  }
+
+  .paddingLg {
+    padding: var(--space-6);
+  }
+}

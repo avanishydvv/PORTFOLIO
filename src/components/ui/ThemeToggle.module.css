@@ -1,0 +1,68 @@
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 2.25rem;
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-default);
+  background-color: var(--bg-surface-1);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  transition:
+    border-color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard);
+}
+
+.toggle:hover {
+  border-color: var(--border-strong);
+  background-color: var(--bg-surface-2);
+}
+
+.iconSlot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-indicator);
+  border: 1px solid var(--accent-border);
+}
+
+/* CSS-driven icon visibility ensures accurate first-paint icon before hydration */
+.iconSun,
+.iconMoon,
+.labelLight,
+.labelDark {
+  display: none;
+}
+
+:global([data-theme="dark"]) .iconSun,
+:global([data-theme="dark"]) .labelDark {
+  display: inline-flex;
+}
+
+:global([data-theme="light"]) .iconMoon,
+:global([data-theme="light"]) .labelLight {
+  display: inline-flex;
+}
+
+@media (max-width: 479px) {
+  .labelLight,
+  .labelDark {
+    display: none !important;
+  }
+
+  .toggle {
+    padding-inline: var(--space-2);
+  }
+}
